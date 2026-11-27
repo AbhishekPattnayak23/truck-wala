@@ -1,0 +1,329 @@
+{
+ "meta": {
+  "built_at": "2026-11-27T10:57:49.595679+00:00",
+  "file_count": 9
+ },
+ "files": {
+  "postcss.config.js": {
+   "exports": [
+    "default"
+   ],
+   "imports": [],
+   "constants": {},
+   "api_routes": [],
+   "api_calls": [],
+   "localStorage_write": [],
+   "localStorage_read": []
+  },
+  "src/App.jsx": {
+   "exports": [
+    "App"
+   ],
+   "imports": [
+    {
+     "from": "react",
+     "names": [
+      "React",
+      "Suspense",
+      "lazy",
+      "useState",
+      "useEffect",
+      "useRef"
+     ]
+    },
+    {
+     "from": "react-router-dom",
+     "names": [
+      "HashRouter",
+      "Routes",
+      "Route",
+      "NavLink",
+      "Navigate",
+      "useLocation"
+     ]
+    },
+    {
+     "from": "lucide-react",
+     "names": [
+      "Home",
+      "Compass",
+      "Search",
+      "Heart",
+      "MoreHorizontal",
+      "LayoutGrid",
+      "Clock",
+      "Settings",
+      "Truck",
+      "PanelLeftClose",
+      "PanelLeftOpen",
+      "X"
+     ]
+    },
+    {
+     "from": "./components/HighwayPlayer",
+     "names": [
+      "SettingsProvider",
+      "FavouritesProvider",
+      "PlayerProvider",
+      "PlayerDock",
+      "useSettings"
+     ]
+    },
+    {
+     "from": "./components/MusicPages",
+     "names": []
+    }
+   ],
+   "constants": {},
+   "api_routes": [],
+   "api_calls": [],
+   "localStorage_write": [],
+   "localStorage_read": []
+  },
+  "src/components/HighwayPlayer.jsx": {
+   "exports": [
+    "FavouritesProvider",
+    "PlayerDock",
+    "PlayerProvider",
+    "SettingsProvider",
+    "useFavourites",
+    "usePlayer",
+    "useSettings"
+   ],
+   "imports": [
+    {
+     "from": "react",
+     "names": [
+      "React",
+      "createContext",
+      "useContext",
+      "useState",
+      "useEffect",
+      "useRef",
+      "useCallback",
+      "useMemo"
+     ]
+    },
+    {
+     "from": "lucide-react",
+     "names": [
+      "Play",
+      "Pause",
+      "SkipForward",
+      "SkipBack",
+      "Shuffle",
+      "Repeat",
+      "Volume2",
+      "ChevronUp",
+      "ChevronDown",
+      "AlertTriangle"
+     ]
+    },
+    {
+     "from": "../data/mockData",
+     "names": [
+      "LS_KEYS",
+      "RECENT_MAX",
+      "DEFAULT_SETTINGS",
+      "translations",
+      "getPlaylist"
+     ]
+    }
+   ],
+   "constants": {
+    "YT_API_SRC": "https://www.youtube.com/iframe_api",
+    "PLAYER_CONTAINER_ID": "yt-player-root"
+   },
+   "api_routes": [],
+   "api_calls": [],
+   "localStorage_write": [],
+   "localStorage_read": []
+  },
+  "src/components/MusicPages.jsx": {
+   "exports": [
+    "Categories",
+    "CategoryDetail",
+    "Explore",
+    "Favourites",
+    "Home",
+    "PlaylistDetails",
+    "Recent",
+    "Search",
+    "Settings"
+   ],
+   "imports": [
+    {
+     "from": "react",
+     "names": [
+      "React",
+      "useState",
+      "useEffect",
+      "useMemo"
+     ]
+    },
+    {
+     "from": "react-router-dom",
+     "names": [
+      "useNavigate",
+      "useParams"
+     ]
+    },
+    {
+     "from": "date-fns",
+     "names": [
+      "formatDistanceToNow"
+     ]
+    },
+    {
+     "from": "date-fns/locale",
+     "names": [
+      "hi"
+     ]
+    },
+    {
+     "from": "lucide-react",
+     "names": [
+      "Play",
+      "Pause",
+      "Heart",
+      "ArrowLeft",
+      "Search",
+      "Trash2",
+      "ExternalLink",
+      "CheckCircle2",
+      "XCircle",
+      "Clock",
+      "Truck",
+      "ChevronRight",
+      "Music2"
+     ]
+    },
+    {
+     "from": "../data/mockData",
+     "names": [
+      "categories",
+      "playlists",
+      "getPlaylist",
+      "OEMBED_URL",
+      "LS_KEYS"
+     ]
+    },
+    {
+     "from": "./HighwayPlayer",
+     "names": [
+      "usePlayer",
+      "useFavourites",
+      "useSettings"
+     ]
+    }
+   ],
+   "constants": {
+    "VKEY": "tw_verified"
+   },
+   "api_routes": [],
+   "api_calls": [],
+   "localStorage_write": [],
+   "localStorage_read": []
+  },
+  "src/data/mockData.js": {
+   "exports": [
+    "DEFAULT_SETTINGS",
+    "LS_KEYS",
+    "OEMBED_URL",
+    "RECENT_MAX",
+    "categories",
+    "getPlaylist",
+    "playlists",
+    "translations"
+   ],
+   "imports": [],
+   "constants": {
+    "OEMBED_URL": "https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/playlist?list="
+   },
+   "api_routes": [],
+   "api_calls": [],
+   "localStorage_write": [],
+   "localStorage_read": []
+  },
+  "src/main.jsx": {
+   "exports": [],
+   "imports": [
+    {
+     "from": "react",
+     "names": [
+      "React"
+     ]
+    },
+    {
+     "from": "react-dom/client",
+     "names": [
+      "ReactDOM"
+     ]
+    },
+    {
+     "from": "./App.jsx",
+     "names": [
+      "App"
+     ]
+    },
+    {
+     "from": "./index.css",
+     "names": []
+    }
+   ],
+   "constants": {},
+   "api_routes": [],
+   "api_calls": [],
+   "localStorage_write": [],
+   "localStorage_read": []
+  },
+  "src/services/apiClient.js": {
+   "exports": [
+    "api"
+   ],
+   "imports": [],
+   "constants": {
+    "PREFIX": "vibe_db_"
+   },
+   "api_routes": [],
+   "api_calls": [],
+   "localStorage_write": [],
+   "localStorage_read": []
+  },
+  "tailwind.config.js": {
+   "exports": [
+    "default"
+   ],
+   "imports": [],
+   "constants": {},
+   "api_routes": [],
+   "api_calls": [],
+   "localStorage_write": [],
+   "localStorage_read": []
+  },
+  "vite.config.js": {
+   "exports": [
+    "default"
+   ],
+   "imports": [
+    {
+     "from": "vite",
+     "names": [
+      "defineConfig"
+     ]
+    },
+    {
+     "from": "@vitejs/plugin-react",
+     "names": [
+      "react"
+     ]
+    }
+   ],
+   "constants": {},
+   "api_routes": [],
+   "api_calls": [],
+   "localStorage_write": [],
+   "localStorage_read": []
+  }
+ }
+}

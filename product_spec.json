@@ -1,0 +1,44 @@
+{
+  "title": "Application Prototype",
+  "target_users": [
+    "Business Users",
+    "Operators"
+  ],
+  "architecture_tier": "FULLSTACK",
+  "entities": {
+    "Vehicle": [
+      "id",
+      "plateNumber",
+      "model",
+      "status",
+      "fuelLevel",
+      "mileage",
+      "driverName"
+    ],
+    "Delivery": [
+      "id",
+      "vehicleId",
+      "destination",
+      "eta",
+      "status",
+      "priority"
+    ],
+    "Alert": [
+      "id",
+      "vehicleId",
+      "type",
+      "severity",
+      "timestamp"
+    ]
+  },
+  "workflows": [
+    "View primary dashboard",
+    "Filter and search records",
+    "Create and update entries"
+  ],
+  "active_features": [
+    "Interactive Dashboard",
+    "Realistic Seed Data",
+    "Filter & Search Engine"
+  ]
+}
