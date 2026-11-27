@@ -2,94 +2,153 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Modern SaaS utility classes and common patterns */
-@layer utilities {
-  .glass {
-    @apply bg-white/80 backdrop-blur-md border border-slate-200/80 shadow-sm;
-  }
-  .glass-hover {
-    @apply hover:bg-slate-50/80 hover:border-slate-300 transition-all duration-200;
-  }
-  .glass-card {
-    @apply bg-white border border-slate-200/80 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-200;
-  }
-  .gradient-text {
-    @apply bg-gradient-to-r from-brand-600 to-indigo-600 bg-clip-text text-transparent;
-  }
-  .gradient-bg {
-    @apply bg-gradient-to-r from-brand-600 to-indigo-600 text-white;
-  }
-  .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm
-           bg-brand-600 text-white shadow-sm
-           hover:bg-brand-700 hover:shadow
-           active:scale-[0.98] transition-all duration-200;
-  }
-  .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm
-           bg-white text-slate-700 border border-slate-200 shadow-sm
-           hover:bg-slate-50 hover:border-slate-300
-           active:scale-[0.98] transition-all duration-200;
-  }
-  .btn-danger {
-    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm
-           bg-rose-50 text-rose-600 border border-rose-200
-           hover:bg-rose-100 hover:border-rose-300
-           active:scale-[0.98] transition-all duration-200;
-  }
-  .input-field {
-    @apply w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900
-           placeholder:text-slate-400 outline-none
-           focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20
-           transition-all duration-200 shadow-sm;
-  }
-  .badge-emerald {
-    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold
-           bg-emerald-50 text-emerald-700 border border-emerald-200/80;
-  }
-  .badge-blue {
-    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold
-           bg-sky-50 text-sky-700 border border-sky-200/80;
-  }
-  .badge-amber {
-    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold
-           bg-amber-50 text-amber-700 border border-amber-200/80;
-  }
-  .badge-rose {
-    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold
-           bg-rose-50 text-rose-700 border border-rose-200/80;
-  }
-  .badge-purple {
-    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold
-           bg-purple-50 text-purple-700 border border-purple-200/80;
-  }
-}
-
-/* Material Symbols alignment */
-.material-symbols-outlined {
-  font-size: 20px;
-  line-height: 1;
-  vertical-align: middle;
-  user-select: none;
-}
-
-/* Box-sizing reset */
+/* ---------- Base (dark dhaba-night theme) ---------- */
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
-/* Custom scrollbar — theme neutral */
+html {
+  color-scheme: dark;
+  background: #121110;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background: #121110;
+  color: #F5EBDD;
+  font-family: 'Poppins', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+:focus-visible {
+  outline: 2px solid #FFB300;
+  outline-offset: 2px;
+}
+
+::selection {
+  background: #FFB300;
+  color: #121110;
+}
+
+/* ---------- Amber scrollbar ---------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #FFB300 #1F1B16;
+}
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #1F1B16;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.25);
-  border-radius: 3px;
+  background: #FFB300;
+  border-radius: 4px;
+  border: 2px solid #1F1B16;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 0.45);
+  background: #FF6F00;
+}
+
+/* ---------- Truck-art helpers ---------- */
+.truck-stripe {
+  background: repeating-linear-gradient(45deg, #FFB300 0 10px, #121110 10px 20px);
+}
+
+.marigold-border {
+  border: 3px solid transparent;
+  border-radius: 14px;
+  background:
+    linear-gradient(#1F1B16, #1F1B16) padding-box,
+    repeating-linear-gradient(90deg, #FFB300 0 12px, #FF6F00 12px 24px, #B71C1C 24px 36px) border-box;
+}
+
+.road-surface {
+  background-color: #2A2723;
+  background-image: repeating-linear-gradient(90deg, #FFB300 0 28px, transparent 28px 56px);
+  background-size: 56px 4px;
+  background-repeat: repeat-x;
+  background-position: 0 50%;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes road-scroll {
+  to { background-position: -56px 50%; }
+}
+@keyframes truck-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+@keyframes wheel-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes disc-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes eq-bar {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+.anim-road { animation: road-scroll 0.7s linear infinite; }
+.anim-truck-bounce { animation: truck-bounce 0.7s ease-in-out infinite; }
+.anim-wheel { animation: wheel-spin 0.9s linear infinite; transform-origin: center; transform-box: fill-box; }
+.anim-disc { animation: disc-spin 7s linear infinite; }
+
+/* ---------- Range inputs (progress + volume) ---------- */
+input[type='range'].tw-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+  background: linear-gradient(to right, #FFB300 0, #FF6F00 var(--pct, 0%), #3A332A var(--pct, 0%), #3A332A 100%);
+}
+input[type='range'].tw-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #FFB300;
+  border: 2px solid #121110;
+  box-shadow: 0 0 0 2px #FF6F00;
+  transition: transform 0.15s;
+}
+input[type='range'].tw-range::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+input[type='range'].tw-range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #3A332A;
+}
+input[type='range'].tw-range::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: #FFB300;
+}
+input[type='range'].tw-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #FFB300;
+  border: 2px solid #121110;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

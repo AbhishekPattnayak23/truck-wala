@@ -1,7 +1,7 @@
 {
  "meta": {
-  "built_at": "2026-11-27T10:57:49.595679+00:00",
-  "file_count": 9
+  "built_at": "2026-11-27T11:25:40.349571+00:00",
+  "file_count": 14
  },
  "files": {
   "postcss.config.js": {
@@ -45,17 +45,17 @@
     {
      "from": "lucide-react",
      "names": [
-      "Home",
-      "Compass",
-      "Search",
-      "Heart",
-      "MoreHorizontal",
-      "LayoutGrid",
       "Clock",
-      "Settings",
-      "Truck",
+      "Compass",
+      "Heart",
+      "Home",
+      "Icon",
+      "LayoutGrid",
+      "MoreHorizontal",
       "PanelLeftClose",
       "PanelLeftOpen",
+      "Search",
+      "Settings",
       "X"
      ]
     },
@@ -67,6 +67,14 @@
       "PlayerProvider",
       "PlayerDock",
       "useSettings"
+     ]
+    },
+    {
+     "from": "./components/TruckArt",
+     "names": [
+      "TruckIllustration",
+      "TruckArtBorder",
+      "RoadDivider"
      ]
     },
     {
@@ -88,6 +96,7 @@
     "SettingsProvider",
     "useFavourites",
     "usePlayer",
+    "usePlayerProgress",
     "useSettings"
    ],
    "imports": [
@@ -114,9 +123,13 @@
       "Shuffle",
       "Repeat",
       "Volume2",
+      "VolumeX",
       "ChevronUp",
       "ChevronDown",
-      "AlertTriangle"
+      "AlertTriangle",
+      "ListMusic",
+      "Loader2",
+      "RefreshCw"
      ]
     },
     {
@@ -125,15 +138,27 @@
       "LS_KEYS",
       "RECENT_MAX",
       "DEFAULT_SETTINGS",
-      "translations",
-      "getPlaylist"
+      "translations"
+     ]
+    },
+    {
+     "from": "../services/audiusApi",
+     "names": [
+      "setApiBase",
+      "getUserBase",
+      "streamUrl"
+     ]
+    },
+    {
+     "from": "./TruckArt",
+     "names": [
+      "SongCover",
+      "SpinningDisc",
+      "TruckArtBorder"
      ]
     }
    ],
-   "constants": {
-    "YT_API_SRC": "https://www.youtube.com/iframe_api",
-    "PLAYER_CONTAINER_ID": "yt-player-root"
-   },
+   "constants": {},
    "api_routes": [],
    "api_calls": [],
    "localStorage_write": [],
@@ -141,6 +166,7 @@
   },
   "src/components/MusicPages.jsx": {
    "exports": [
+    "ArtistDetails",
     "Categories",
     "CategoryDetail",
     "Explore",
@@ -157,8 +183,7 @@
      "names": [
       "React",
       "useState",
-      "useEffect",
-      "useMemo"
+      "useEffect"
      ]
     },
     {
@@ -169,43 +194,121 @@
      ]
     },
     {
-     "from": "date-fns",
-     "names": [
-      "formatDistanceToNow"
-     ]
-    },
-    {
-     "from": "date-fns/locale",
-     "names": [
-      "hi"
-     ]
-    },
-    {
      "from": "lucide-react",
      "names": [
-      "Play",
-      "Pause",
-      "Heart",
-      "ArrowLeft",
       "Search",
-      "Trash2",
-      "ExternalLink",
-      "CheckCircle2",
-      "XCircle",
-      "Clock",
-      "Truck",
+      "X",
+      "Play",
+      "Shuffle",
       "ChevronRight",
-      "Music2"
+      "ArrowLeft",
+      "Trash2",
+      "BadgeCheck"
+     ]
+    },
+    {
+     "from": "./HighwayPlayer",
+     "names": [
+      "useSettings",
+      "useFavourites",
+      "usePlayer"
+     ]
+    },
+    {
+     "from": "./MusicShared",
+     "names": [
+      "useAsync",
+      "Async",
+      "PageTitle",
+      "SectionHead",
+      "Empty",
+      "SongList",
+      "PlaylistGrid",
+      "PlayAllButton",
+      "RowSkeletons"
+     ]
+    },
+    {
+     "from": "./TruckArt",
+     "names": [
+      "HighwayBanner",
+      "RoadDivider",
+      "SongCover",
+      "TruckArtBorder"
+     ]
+    },
+    {
+     "from": "../services/audiusApi",
+     "names": [
+      "searchSongs",
+      "searchPlaylists",
+      "searchArtists",
+      "getTrendingSongs",
+      "getTrendingPlaylists",
+      "getPlaylist",
+      "getArtist"
      ]
     },
     {
      "from": "../data/mockData",
      "names": [
       "categories",
-      "playlists",
-      "getPlaylist",
-      "OEMBED_URL",
-      "LS_KEYS"
+      "getCategory",
+      "exploreGroups",
+      "HOME_QUERIES"
+     ]
+    }
+   ],
+   "constants": {},
+   "api_routes": [],
+   "api_calls": [],
+   "localStorage_write": [],
+   "localStorage_read": []
+  },
+  "src/components/MusicShared.jsx": {
+   "exports": [
+    "ApiError",
+    "Async",
+    "CardSkeletons",
+    "Empty",
+    "Equaliser",
+    "PageTitle",
+    "PlayAllButton",
+    "PlaylistCard",
+    "PlaylistGrid",
+    "RowSkeletons",
+    "SectionHead",
+    "SongList",
+    "SongRow",
+    "fmtTime",
+    "useAsync"
+   ],
+   "imports": [
+    {
+     "from": "react",
+     "names": [
+      "React",
+      "useEffect",
+      "useState"
+     ]
+    },
+    {
+     "from": "react-router-dom",
+     "names": [
+      "useNavigate",
+      "Link"
+     ]
+    },
+    {
+     "from": "lucide-react",
+     "names": [
+      "Play",
+      "Heart",
+      "ListPlus",
+      "AlertTriangle",
+      "RefreshCw",
+      "Settings",
+      "BadgeCheck"
      ]
     },
     {
@@ -215,10 +318,115 @@
       "useFavourites",
       "useSettings"
      ]
+    },
+    {
+     "from": "./TruckArt",
+     "names": [
+      "SongCover",
+      "TruckArtBorder"
+     ]
     }
    ],
    "constants": {
-    "VKEY": "tw_verified"
+    "EQ_CSS": "@keyframes tw-eq { 0%,100% { transform: scaleY(.3);} 50% { transform: scaleY(1);} }\n.tw-eq i { display:block; width:3px; height:14px; background:#FFB300; transform-origin:bottom; animation: tw-eq .9s ease-in-out infinite; }\n.tw-eq i:nth-child(2){ animation-delay:.2s } .tw-eq i:nth-child(3){ animation-delay:.4s }\n@media (prefers-reduced-motion: reduce){ .tw-eq i { animation:none !important; transform:scaleY(.7);} }"
+   },
+   "api_routes": [],
+   "api_calls": [],
+   "localStorage_write": [],
+   "localStorage_read": []
+  },
+  "src/components/SettingsPage.jsx": {
+   "exports": [
+    "Settings"
+   ],
+   "imports": [
+    {
+     "from": "react",
+     "names": [
+      "React",
+      "useState"
+     ]
+    },
+    {
+     "from": "lucide-react",
+     "names": [
+      "CheckCircle2",
+      "XCircle",
+      "Loader2",
+      "Wifi",
+      "Trash2",
+      "Save",
+      "RotateCcw"
+     ]
+    },
+    {
+     "from": "./HighwayPlayer",
+     "names": [
+      "useSettings",
+      "useFavourites",
+      "usePlayer"
+     ]
+    },
+    {
+     "from": "./MusicShared",
+     "names": [
+      "PageTitle"
+     ]
+    },
+    {
+     "from": "./TruckArt",
+     "names": [
+      "TruckArtBorder",
+      "TruckIllustration"
+     ]
+    },
+    {
+     "from": "../services/audiusApi",
+     "names": [
+      "ping",
+      "getLastWorkingBase",
+      "getApiBases",
+      "clearCache",
+      "PRIMARY_BASE"
+     ]
+    },
+    {
+     "from": "../data/mockData",
+     "names": [
+      "DEFAULT_SETTINGS",
+      "LS_KEYS"
+     ]
+    }
+   ],
+   "constants": {},
+   "api_routes": [],
+   "api_calls": [],
+   "localStorage_write": [],
+   "localStorage_read": []
+  },
+  "src/components/TruckArt.jsx": {
+   "exports": [
+    "HighwayBanner",
+    "Marigold",
+    "RoadDivider",
+    "SongCover",
+    "SpinningDisc",
+    "TruckArtBorder",
+    "TruckIllustration"
+   ],
+   "imports": [
+    {
+     "from": "react",
+     "names": [
+      "React",
+      "useId",
+      "useState",
+      "useEffect"
+     ]
+    }
+   ],
+   "constants": {
+    "ART_CSS": "\n@keyframes tw-wheel { to { transform: rotate(360deg); } }\n@keyframes tw-road { to { background-position: -56px 0; } }\n@keyframes tw-bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }\n@keyframes tw-drive { 0% { left: -45%; } 100% { left: 105%; } }\n@keyframes tw-disc { to { transform: rotate(360deg); } }\n@keyframes tw-smoke { 0% { opacity: .7; transform: translate(0,0) scale(.6); } 100% { opacity: 0; transform: translate(-14px,-26px) scale(1.4); } }\n@keyframes tw-twinkle { 0%,100% { opacity: .9; } 50% { opacity: .3; } }\n.tw-wheel { animation: tw-wheel 0.9s linear infinite; }\n.tw-road-dash { animation: tw-road 0.7s linear infinite; }\n.tw-bounce { animation: tw-bounce 0.7s ease-in-out infinite; }\n.tw-drive { animation: tw-drive 22s linear infinite; }\n.tw-disc { animation: tw-disc 7s linear infinite; }\n.tw-smoke { animation: tw-smoke 1.8s ease-out infinite; }\n.tw-twinkle { animation: tw-twinkle 3s ease-in-out infinite; }\n@media (prefers-reduced-motion: reduce) {\n  .tw-wheel, .tw-road-dash, .tw-bounce, .tw-disc, .tw-smoke, .tw-twinkle { animation: none !important; }\n  .tw-drive { animation: none !important; left: 58% !important; }\n}\n"
    },
    "api_routes": [],
    "api_calls": [],
@@ -228,18 +436,16 @@
   "src/data/mockData.js": {
    "exports": [
     "DEFAULT_SETTINGS",
+    "HOME_QUERIES",
     "LS_KEYS",
-    "OEMBED_URL",
     "RECENT_MAX",
     "categories",
-    "getPlaylist",
-    "playlists",
+    "exploreGroups",
+    "getCategory",
     "translations"
    ],
    "imports": [],
-   "constants": {
-    "OEMBED_URL": "https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/playlist?list="
-   },
+   "constants": {},
    "api_routes": [],
    "api_calls": [],
    "localStorage_write": [],
@@ -284,6 +490,93 @@
    "imports": [],
    "constants": {
     "PREFIX": "vibe_db_"
+   },
+   "api_routes": [],
+   "api_calls": [],
+   "localStorage_write": [],
+   "localStorage_read": []
+  },
+  "src/services/audiusApi.js": {
+   "exports": [
+    "APP_NAME",
+    "AudiusError",
+    "DISCOVERY_URL",
+    "LS_API_BASE",
+    "PRIMARY_BASE",
+    "checkStream",
+    "clearCache",
+    "discoverHosts",
+    "getApiBases",
+    "getArtist",
+    "getArtistTracks",
+    "getLastWorkingBase",
+    "getPlaylist",
+    "getSong",
+    "getSongsByIds",
+    "getTrendingPlaylists",
+    "getTrendingSongs",
+    "getUserBase",
+    "normalizeArtist",
+    "normalizePlaylist",
+    "normalizeTrack",
+    "ping",
+    "request",
+    "searchArtists",
+    "searchPlaylists",
+    "searchSongs",
+    "setApiBase",
+    "streamUrl",
+    "toHttps"
+   ],
+   "imports": [],
+   "constants": {
+    "APP_NAME": "TruckWala",
+    "PRIMARY_BASE": "https://api.audius.co/v1",
+    "DISCOVERY_URL": "https://api.audius.co",
+    "LS_API_BASE": "tw_api_base",
+    "SS_GOOD_BASE": "tw_good_base",
+    "SS_HOSTS": "tw_audius_hosts",
+    "SS_CACHE": "tw_cache:"
+   },
+   "api_routes": [],
+   "api_calls": [],
+   "localStorage_write": [],
+   "localStorage_read": []
+  },
+  "src/services/saavnApi.js": {
+   "exports": [
+    "DEFAULT_BASES",
+    "LS_API_BASE",
+    "SaavnError",
+    "clearCache",
+    "decodeEntities",
+    "getApiBases",
+    "getLastWorkingBase",
+    "getPlaylist",
+    "getPreferredQuality",
+    "getSong",
+    "getSongsByIds",
+    "getUserBase",
+    "normalizeAlbum",
+    "normalizePlaylist",
+    "normalizeSong",
+    "pickDownload",
+    "pickImage",
+    "ping",
+    "request",
+    "searchAlbums",
+    "searchPlaylists",
+    "searchSongs",
+    "setApiBase",
+    "setPreferredQuality",
+    "toHttps"
+   ],
+   "imports": [],
+   "constants": {
+    "LS_API_BASE": "tw_api_base",
+    "LS_SETTINGS": "tw_settings",
+    "SS_GOOD_BASE": "tw_good_base",
+    "SS_CACHE": "tw_cache:"
    },
    "api_routes": [],
    "api_calls": [],

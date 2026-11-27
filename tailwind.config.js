@@ -8,10 +8,47 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        display: ['"Rozha One"', '"Noto Serif Devanagari"', 'Georgia', 'serif'],
+        body: ['Poppins', '"Noto Sans Devanagari"', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        sans: ['Poppins', '"Noto Sans Devanagari"', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },
       colors: {
+        charcoal: {
+          DEFAULT: '#121110',
+          50: '#F5EBDD',
+          100: '#CDBFAA',
+          200: '#9C8F7C',
+          300: '#6E6354',
+          400: '#4A4137',
+          500: '#3A332A',
+          600: '#2A2723',
+          700: '#1F1B16',
+          800: '#171410',
+          900: '#121110',
+        },
+        dhaba: {
+          DEFAULT: '#FFB300',
+          50: '#FFF8E1',
+          100: '#FFECB3',
+          200: '#FFE082',
+          300: '#FFD54F',
+          400: '#FFCA28',
+          500: '#FFB300',
+          600: '#FFA000',
+          700: '#FF8F00',
+          800: '#FF6F00',
+          900: '#B71C1C',
+        },
+        saffron: {
+          DEFAULT: '#FF6F00',
+          300: '#FFB74D',
+          400: '#FFA726',
+          500: '#FF6F00',
+          600: '#E65100',
+          700: '#BF360C',
+          800: '#B71C1C',
+        },
         brand: {
           50: '#f0f9ff',
           100: '#e0f2fe',
@@ -37,13 +74,13 @@ export default {
           800: '#1e293b',
           900: '#0f172a',
           950: '#020617',
-        }
+        },
       },
       boxShadow: {
         'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
         'glass-lg': '0 8px 30px rgba(0, 0, 0, 0.12)',
-        'glow': '0 0 20px rgba(14, 165, 233, 0.15)',
-        'glow-lg': '0 0 40px rgba(14, 165, 233, 0.2)',
+        'glow': '0 0 20px rgba(255, 179, 0, 0.18)',
+        'glow-lg': '0 0 40px rgba(255, 111, 0, 0.25)',
       },
       backdropBlur: {
         'glass': '16px',
@@ -53,6 +90,10 @@ export default {
         'slide-up': 'slideUp 0.3s ease-out',
         'slide-down': 'slideDown 0.3s ease-out',
         'scale-in': 'scaleIn 0.2s ease-out',
+        'road': 'roadScroll 0.7s linear infinite',
+        'wheel': 'wheelSpin 0.9s linear infinite',
+        'disc': 'discSpin 7s linear infinite',
+        'bounce-slow': 'bounceSlow 1.2s ease-in-out infinite',
       },
       keyframes: {
         fadeIn: {
@@ -70,6 +111,20 @@ export default {
         scaleIn: {
           '0%': { opacity: '0', transform: 'scale(0.95)' },
           '100%': { opacity: '1', transform: 'scale(1)' },
+        },
+        roadScroll: {
+          '0%': { backgroundPosition: '0 50%' },
+          '100%': { backgroundPosition: '-56px 50%' },
+        },
+        wheelSpin: {
+          '100%': { transform: 'rotate(360deg)' },
+        },
+        discSpin: {
+          '100%': { transform: 'rotate(360deg)' },
+        },
+        bounceSlow: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-3px)' },
         },
       },
     },
