@@ -52,7 +52,7 @@ function loadYT() {
     if (!document.querySelector(`script[src="${YT_API_SRC}"]`)) {
       const s = document.createElement('script');
       s.src = YT_API_SRC; s.async = true;
-      s.onerror = () => { ytPromise = null; reject(new Error('YT load failed')); };
+      s.onerror = () => { ytPromise = null; try { s.remove(); } catch { /* ignore */ } reject(new Error('YT load failed')); };
       document.head.appendChild(s);
     }
   });
