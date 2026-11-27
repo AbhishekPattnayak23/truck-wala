@@ -6,6 +6,8 @@ import { TruckArtBorder, TruckIllustration } from './TruckArt';
 import { ping, getLastWorkingBase, getApiBases, clearCache, PRIMARY_BASE } from '../services/audiusApi';
 import { DEFAULT_SETTINGS, LS_KEYS } from '../data/mockData';
 
+const QUALITY_OPTIONS = ['low', 'medium', 'high'];
+
 const Card = ({ title, children }) => (
   <section className="rounded-2xl border border-[#FFB300]/25 bg-[#1F1B16] p-4">
     <h2 className="mb-3 font-display text-lg text-amber-100">{title}</h2>
@@ -26,7 +28,7 @@ export function Settings() {
   const { settings, update, t } = useSettings();
   const fav = useFavourites();
   const p = usePlayer();
-  const [url, setUrl] = useState(settings.apiBase || '');
+  const [url, setUrl] = useState(settings?.apiBase || '');
   const [test, setTest] = useState(null);
   const [testing, setTesting] = useState(false);
   const [savedMsg, setSavedMsg] = useState(false);
