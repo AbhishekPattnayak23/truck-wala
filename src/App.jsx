@@ -3,6 +3,7 @@ import { HashRouter as Router, Routes, Route, NavLink, Navigate, useLocation } f
 import { Clock, Compass, Heart, Home as HomeIcon, Icon, LayoutGrid, MoreHorizontal, PanelLeftClose, PanelLeftOpen, Search as SearchIcon, Settings as SettingsIcon, X } from 'lucide-react';
 import { SettingsProvider, FavouritesProvider, PlayerProvider, PlayerDock, useSettings } from './components/HighwayPlayer';
 import { TruckIllustration, TruckArtBorder, RoadDivider } from './components/TruckArt';
+import HornButton from './components/HornButton';
 
 const page = (name) => lazy(() => import('./components/MusicPages').then((m) => ({ default: m[name] })));
 const Home = page('Home');
@@ -145,6 +146,7 @@ function Header() {
           <span className="hidden truncate text-[11px] text-[#A89F91] sm:inline">{t.tagline}</span>
         </div>
         <div className="flex shrink-0 items-center gap-3">
+          <HornButton />
           <TruckIllustration className="h-8 w-auto animate-bounce-slow" title="Truck" />
           <span className="hidden lg:block"><LangToggle /></span>
         </div>
